@@ -18,9 +18,10 @@ public sealed class PineconeOpenApiClientUtil : IPineconeOpenApiClientUtil
 
     public PineconeOpenApiClientUtil(IPineconeOpenApiHttpClient httpClientUtil)
     {
-        _client = new AsyncSingleton<PineconeOpenApiClient>(async token =>
+        _client = new AsyncSingleton<PineconeOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IPineconeOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient)
             {
