@@ -46,7 +46,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Pinecone.HttpClients" Version="11.0.213" />
+        <PackageReference Include="Soenneker.Pinecone.HttpClients" Version="11.0.215" />
         <PackageReference Include="Soenneker.Pinecone.OpenApiClient" Version="11.0.93" />
     </ItemGroup>
 </Project>
